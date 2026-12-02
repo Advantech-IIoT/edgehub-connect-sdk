@@ -17,7 +17,9 @@ Release assets and are not committed to the Git repository.
 1. Open [Releases](https://github.com/Advantech-IIoT/edgehub-connect-sdk/releases).
 2. Select the package matching the target platform and linkage model.
 3. Download `SHA256SUMS.txt` and verify the package digest before use.
-4. Start with the bundled headers, examples, and documentation.
+4. Start with `examples/quickstart.c` and the bundled documentation. If you
+   are moving from the DataConnect C library, read
+   `docs/migration-dataconnect-to-edgehub-connect.md` first.
 
 Release tags use standard semantic versions:
 
@@ -45,7 +47,8 @@ use the stable `X.Y.Z` core version.
 
 GNU dynamic packages contain `libedgehub_connect.so`. GNU static and musl
 preview packages contain `libedgehub_connect.a`. The Windows runtime contains
-the signed `edgehub_connect.dll`.
+the signed `edgehub_connect.dll` and the import library
+`edgehub_connect.dll.lib`.
 
 ## Package Contents
 
@@ -54,20 +57,23 @@ Developer packages use the following general layout:
 ```text
 edgehub-connect-sdk/
   bin/ or lib/
-    edgehub_connect.dll, libedgehub_connect.so, or libedgehub_connect.a
+    edgehub_connect.dll and edgehub_connect.dll.lib, libedgehub_connect.so,
+    or libedgehub_connect.a
   include/
     ehc.h
     ehc_dynamic.h
+    ehc_platform_agent.h
   examples/
-    C source examples and shared sample helpers
+    C source examples
   docs/
     Package and integration documentation
   manifest.json
 ```
 
-Examples are packaged for the package's linkage model. Dynamic runtime
-examples use the SDK loader interface; static packages provide direct-link
-examples. Follow the compile and link instructions at the top of each example.
+The examples include `ehc.h` and call the `ehc_*` functions directly, in
+dynamic runtime and static packages alike. `examples/quickstart_dynamic.c`
+shows explicit runtime loading with `ehc_dynamic.h`. Follow the compile and
+link instructions at the top of each example.
 
 ## Documentation
 
@@ -77,6 +83,7 @@ Each release includes a separate documentation ZIP covering:
 - DataConnect migration guidance
 - Package layout and integration
 - Application provisioning
+- Platform agent settings
 - File download behavior
 - Retry and timeout behavior
 - Certificate lifecycle and credential rotation
